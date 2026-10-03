@@ -1,0 +1,136 @@
+<!-- Grundstruktur für ein Maven-Projekt (XML-Namensräume & Schema) -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <!-- Maven-Modellversion (immer 4.0.0) -->
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Projekt-Metadaten -->
+  <groupId>de.hochschulebochum</groupId>
+  <artifactId>mqtt-rest-service</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <!-- Lesbare Beschreibung -->
+  <name>mqtt-rest-service</name>
+  <description>Microservice für Aufgabe 3</description>
+
+  <!-- Property-Block für zentrale Versionierung -->
+  <properties>
+    <java.version>21</java.version>
+    <spring-boot.version>3.2.5</spring-boot.version>
+  </properties>
+
+  <!-- Abhängigkeiten (Dependencies) -->
+  <dependencies>
+    <!-- MQTT-Client-Bibliothek (Paho von Eclipse) -->
+    <dependency>
+      <groupId>org.eclipse.paho</groupId>
+      <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
+      <version>1.2.5</version>
+    </dependency>
+    <!-- Spring Web Starter (für REST-Controller, HTTP usw.) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+      <version>${spring-boot.version}</version>
+    </dependency>
+    <!-- MongoDB-Starter (Spring Data MongoDB) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-mongodb</artifactId>
+      <version>${spring-boot.version}</version>
+    </dependency>
+
+<!-- Spring Boot Actuator -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+  <version>3.2.5</version>
+</dependency>
+
+<!-- Prometheus Exporter -->
+<dependency>
+  <groupId>io.micrometer</groupId>
+  <artifactId>micrometer-registry-prometheus</artifactId>
+  <version>1.12.5</version>
+</dependency>
+
+<!-- JUnit 5 und Spring Boot Test-Unterstützung -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <version>${spring-boot.version}</version>
+    <scope>test</scope>
+</dependency>
+
+<!-- Mockito + JUnit5 Integration -->
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-junit-jupiter</artifactId>
+    <version>5.12.0</version>
+    <scope>test</scope>
+</dependency>
+<dependency>
+  <groupId>net.bytebuddy</groupId>
+  <artifactId>byte-buddy</artifactId>
+  <version>1.14.13</version>
+  <scope>test</scope>
+</dependency>
+
+<!-- OpenAPI 3 / Swagger UI für Spring Boot
+<dependency>
+  <groupId>org.springdoc</groupId>
+  <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+  <version>2.5.0</version>
+</dependency>
+ -->
+  </dependencies>
+
+  <!-- Build-Konfiguration -->
+  <build>
+    <plugins>
+      <!-- Plugin zum Erstellen eines ausführbaren Spring Boot-JARs -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+      </plugin>
+
+      <!-- Maven Compiler Plugin: Definiert Java-Version -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+          <parameters>true</parameters>
+        </configuration>
+      </plugin>
+
+      <!-- JaCoCo Report Plugin -->
+    <plugin>
+      <groupId>org.jacoco</groupId>
+      <artifactId>jacoco-maven-plugin</artifactId>
+      <version>0.8.11</version>
+      <executions>
+        <execution>
+          <goals>
+            <goal>prepare-agent</goal>
+          </goals>
+        </execution>
+        <execution>
+          <id>report</id>
+          <phase>prepare-package</phase>
+          <goals>
+            <goal>report</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+    </plugins>
+  </build>
+
+</project>

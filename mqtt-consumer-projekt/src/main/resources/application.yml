@@ -1,0 +1,51 @@
+# === MQTT-Konfiguration ===
+# Hier werden die Verbindungsdaten zum Broker hinterlegt.
+# Der Client meldet sich mit Benutzername/Passwort an.
+# Die Topics geben an, welche Daten empfangen werden.
+
+spring:
+  application:
+    name: mqtt-consumer # Name der Anwendung (z. B. für Logging, Actuator, Tracing etc.)
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/mqttdb # Verbindungs-URL zur lokalen MongoDB-Datenbank
+                                            # mqttdb = Name der Datenbank
+
+mqtt:
+  broker:
+    url: ${MQTT_BROKER_URL:tcp://localhost:1883}  # URL des MQTT-Brokers (Protokoll: TCP, Port: 1883)
+    clientId: mqttConsumerApp                     # Eindeutiger Name des Clients
+    username: ${MQTT_USERNAME:}                   # Benutzername aus der Umgebung
+    password: ${MQTT_PASSWORD:}                   # Passwort aus der Umgebung
+    topics:
+      - Wago750/Status                            # Abonniertes Topic 1
+      - S7_1500/Temperatur/Ist                    # Abonniertes Topic 2
+      - S7_1500/Temperatur/Soll                   # Abonniertes Topic 3
+      - S7_1500/Temperatur/Differenz              # Abonniertes Topic 4
+
+# === Logging-Konfiguration ===
+logging:
+  level:
+    root: INFO                                # Globales Logging-Level
+    org.springframework: WARN                 # Weniger Lärm von Spring
+    de.hochschulebochum: DEBUG                # Dein eigener Code detaillierter loggen
+  file:
+   # name: logs/mqtt-consumer.log              # Pfad zur Logdatei (relativ zum Projektverzeichnis)
+    name: logs/gesamtservice.log                # Relativer Pfad, unabhängig vom Benutzerkonto
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+#    file:    "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} [%X{app}] - %msg%n"
+
+# === Actuator & Prometheus Monitoring ===
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus # Aktiviert die wichtigsten Monitoring-Endpunkte
+  endpoint:
+    health:
+      show-details: always  # Zeigt detaillierte Statusinformationen z. B. bei /actuator/health
+  metrics:
+    tags:
+      application: ${spring.application.name} # Nutzt den Anwendungsnamen als Tag z. B. in Prometheus/Grafana

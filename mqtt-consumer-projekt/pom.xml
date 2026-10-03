@@ -1,0 +1,124 @@
+<!--Grundgerüst eines Maven-Projekts. Angabe, welches XML-Schema
+ verwendet wird und wo es definiert ist. -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<!-- Definiert die POM-Modellversion-->
+    <modelVersion>4.0.0</modelVersion>
+
+<!-- pom.xml erbt Konfigurationen vom offiziellen Spring Boot Starter-Parent
+     (standardisierte Build-Einstellungen, Dependency-Versionen (kein Versionschaos), Compiler- & Plugin-Konfigurationen) -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+<!-- "Namespace" FH BO, Projektname, Projektversion-->
+    <groupId>de.hochschulebochum</groupId>
+    <artifactId>mqtt-consumer</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <properties>
+<!-- Java Version, mit der das Projekt gebaut wird-->
+        <java.version>21</java.version>
+    </properties>
+<!-- Abhängigkeiten-->
+    <dependencies>
+<!-- Basisfunktionen von Spring Boot - Autokonfiguration, Lifecycle etc. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+<!-- MQTT-Support über Spring Integration für MQTT-Adapter & Handler-->
+        <dependency>
+            <groupId>org.springframework.integration</groupId>
+            <artifactId>spring-integration-mqtt</artifactId>
+        </dependency>
+<!-- Enthält Logback für Logging (schon im spring-boot-starter) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-logging</artifactId>
+        </dependency>
+<!-- Testunterstützung: JUnit5, Mockito, Assertions -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+<!-- MongoDB Integration: erlaubt die einfache Verwendung von MongoDB-Repositories-->
+        <dependency>
+             <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
+<!-- REST & Web-API: Fügt Spring MVC, REST-Controller, JSON-Serialisierung hinzu-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+<!-- Mockito Core (direkt mit @Mock arbeiten) -->
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-core</artifactId>
+    <version>5.12.0</version>
+    <scope>test</scope>
+</dependency>
+
+<!-- JUnit 5 + Mockito Integration -->
+<dependency>
+    <groupId>org.mockito</groupId>
+    <artifactId>mockito-junit-jupiter</artifactId>
+    <version>5.12.0</version>
+    <scope>test</scope>
+</dependency>
+
+<!-- Spring Boot Actuator -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+  <version>3.2.5</version>
+</dependency>
+
+<!-- Prometheus Exporter -->
+<dependency>
+  <groupId>io.micrometer</groupId>
+  <artifactId>micrometer-registry-prometheus</artifactId>
+  <version>1.12.5</version>
+</dependency>
+
+
+    </dependencies>
+<!-- Build-Abschnitt mit Spring Boot Maven Plugin (.jar bauen & ausführen)-->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+      <groupId>org.jacoco</groupId>
+      <artifactId>jacoco-maven-plugin</artifactId>
+      <version>0.8.11</version>
+      <executions>
+        <execution>
+          <goals>
+            <goal>prepare-agent</goal>
+          </goals>
+        </execution>
+        <execution>
+          <id>report</id>
+          <phase>prepare-package</phase>
+          <goals>
+            <goal>report</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+        </plugins>
+    </build>
+</project>

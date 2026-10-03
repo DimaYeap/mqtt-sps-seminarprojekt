@@ -1,0 +1,95 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-05-08T13:20:00.000Z",
+  "__export_source": "chatgpt-insomnia-export",
+  "resources": [
+    {
+      "_id": "wrk_001",
+      "created": 1680000000000,
+      "description": "MQTT REST Service",
+      "name": "mqtt-rest-service",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_001",
+      "parentId": "wrk_001",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8081"
+      }
+    },
+    {
+      "_id": "fld_001",
+      "_type": "request_group",
+      "parentId": "wrk_001",
+      "name": "Wago"
+    },
+    {
+      "_id": "fld_002",
+      "_type": "request_group",
+      "parentId": "wrk_001",
+      "name": "S7"
+    },
+    {
+      "_id": "req_wago_latest",
+      "parentId": "fld_001",
+      "name": "GET Wago Status (Latest)",
+      "url": "{{ base_url }}/api/wago/latest",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "_type": "request"
+    },
+    {
+      "_id": "req_ist_all",
+      "parentId": "fld_002",
+      "name": "GET Ist-Werte (All)",
+      "url": "{{ base_url }}/api/s7/ist",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ist_latest",
+      "parentId": "fld_002",
+      "name": "GET Ist-Wert (Latest)",
+      "url": "{{ base_url }}/api/s7/ist/latest",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_soll_all",
+      "parentId": "fld_002",
+      "name": "GET Soll-Werte (All)",
+      "url": "{{ base_url }}/api/s7/soll",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_soll_latest",
+      "parentId": "fld_002",
+      "name": "GET Soll-Wert (Latest)",
+      "url": "{{ base_url }}/api/s7/soll/latest",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_diff_all",
+      "parentId": "fld_002",
+      "name": "GET Differenz-Werte (All)",
+      "url": "{{ base_url }}/api/s7/diff",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_diff_latest",
+      "parentId": "fld_002",
+      "name": "GET Differenz-Wert (Latest)",
+      "url": "{{ base_url }}/api/s7/diff/latest",
+      "method": "GET",
+      "_type": "request"
+    }
+  ]
+}

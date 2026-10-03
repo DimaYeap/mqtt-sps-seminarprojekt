@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <style>
+    text { font-family: Arial, sans-serif; fill: #15263b; }
+    .title { font-size: 25px; font-weight: 700; }
+    .box { fill: #f7fafc; stroke: #247a78; stroke-width: 2; rx: 12; }
+    .edge { stroke: #247a78; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    .label { font-size: 17px; font-weight: 700; }
+    .small { font-size: 14px; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#247a78"/></marker></defs>
+  <text x="35" y="40" class="title">MQTT-SPS-Seminarprojekt – Architektur</text>
+  <rect x="35" y="110" width="180" height="95" class="box"/>
+  <text x="125" y="147" text-anchor="middle" class="label">SPS</text>
+  <text x="125" y="176" text-anchor="middle" class="small">WAGO 750 · S7-1500</text>
+  <rect x="285" y="110" width="170" height="95" class="box"/>
+  <text x="370" y="147" text-anchor="middle" class="label">MQTT-Broker</text>
+  <text x="370" y="176" text-anchor="middle" class="small">Messwerte · Befehle</text>
+  <rect x="525" y="70" width="215" height="95" class="box"/>
+  <text x="632" y="107" text-anchor="middle" class="label">MQTT Consumer</text>
+  <text x="632" y="136" text-anchor="middle" class="small">Spring Boot</text>
+  <rect x="525" y="220" width="215" height="95" class="box"/>
+  <text x="632" y="257" text-anchor="middle" class="label">REST Service</text>
+  <text x="632" y="286" text-anchor="middle" class="small">Spring Boot · Steuerung</text>
+  <rect x="805" y="70" width="165" height="95" class="box"/>
+  <text x="887" y="107" text-anchor="middle" class="label">MongoDB</text>
+  <text x="887" y="136" text-anchor="middle" class="small">Zeitreihen</text>
+  <rect x="805" y="220" width="165" height="95" class="box"/>
+  <text x="887" y="257" text-anchor="middle" class="label">React UI</text>
+  <text x="887" y="286" text-anchor="middle" class="small">Status · Historie</text>
+  <rect x="1025" y="145" width="145" height="110" class="box"/>
+  <text x="1097" y="184" text-anchor="middle" class="label">Monitoring</text>
+  <text x="1097" y="213" text-anchor="middle" class="small">Prometheus</text>
+  <text x="1097" y="236" text-anchor="middle" class="small">Grafana</text>
+  <path d="M215 157 L285 157" class="edge"/>
+  <path d="M455 145 L525 118" class="edge"/>
+  <path d="M740 118 L805 118" class="edge"/>
+  <path d="M805 155 L740 240" class="edge"/>
+  <path d="M740 268 L805 268" class="edge"/>
+  <path d="M525 268 L455 180" class="edge"/>
+  <path d="M740 120 C900 20,1035 80,1060 145" class="edge"/>
+  <path d="M970 268 L1035 240" class="edge"/>
+</svg>
+

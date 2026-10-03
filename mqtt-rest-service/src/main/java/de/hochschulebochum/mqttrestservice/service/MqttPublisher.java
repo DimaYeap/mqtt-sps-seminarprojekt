@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 // Markiert die Klasse als Spring-Service – wird automatisch als Bean erkannt
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Value;
 
 // Service-Klasse zum Veröffentlichen von MQTT-Nachrichten
 @Service
@@ -88,6 +89,7 @@ import org.slf4j.LoggerFactory;
 
 // Spring-Annotation für Service-Komponente
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 // Micrometer für Prometheus-Metriken
 import io.micrometer.core.instrument.Counter;
@@ -103,15 +105,12 @@ public class MqttPublisher {
     // Logger für Debug- und Info-Ausgaben
     private static final Logger logger = LoggerFactory.getLogger(MqttPublisher.class);
 
-    // MQTT-Broker-Adresse (öffentlich erreichbar)
-    private static final String BROKER = "configured via environment";
-
     // Basis-Client-ID für MQTT-Verbindung (wird dynamisch erweitert)
     private static final String CLIENT_ID = "mqttRestPublisher";
 
-    // Authentifizierungsdaten für MQTT-Broker
-    private static final String USERNAME = "configured via environment";
-    private static final String PASSWORD = "configured via environment";
+    private final String broker;
+    private final String username;
+    private final String password;
 
     // Micrometer-Zähler für gesendete Befehle
     private final Counter commandSentCounter;
@@ -123,7 +122,14 @@ public class MqttPublisher {
     /**
      * Konstruktor – Initialisiert Prometheus-kompatible Counter.
      */
-    public MqttPublisher(MeterRegistry registry) {
+    public MqttPublisher(
+            MeterRegistry registry,
+            @Value("${mqtt.broker.url}") String broker,
+            @Value("${mqtt.broker.username}") String username,
+            @Value("${mqtt.broker.password}") String password) {
+        this.broker = broker;
+        this.username = username;
+        this.password = password;
         this.commandSentCounter = registry.counter("mqtt_commands_sent_total");
         this.commandFailureCounter = registry.counter("mqtt_command_failures_total");
     }
@@ -138,12 +144,12 @@ public class MqttPublisher {
         logger.info("MQTT-Nachricht wird vorbereitet: Mode={} → Topic=Wago750/Control", mode);
 
         // Dynamische Client-ID pro Verbindung
-        MqttClient client = new MqttClient(BROKER, CLIENT_ID + "_" + System.currentTimeMillis());
+        MqttClient client = new MqttClient(broker, CLIENT_ID + "_" + System.currentTimeMillis());
 
         // MQTT-Verbindungsoptionen setzen
         MqttConnectOptions options = new MqttConnectOptions();
-        options.setUserName(USERNAME);
-        options.setPassword(PASSWORD.toCharArray());
+        options.setUserName(username);
+        options.setPassword(password.toCharArray());
         options.setCleanSession(true);
 
         try {

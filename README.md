@@ -119,4 +119,4 @@ MQTT-Zugangsdaten gehören ausschließlich in Umgebungsvariablen oder eine lokal
 
 ## Hintergrund
 
-Das Projekt entstand im Rahmen des Seminars „Softwarequalität in der komponentenbasierten Entwicklung“ an der Hochschule Bochum. Der Schwerpunkt liegt auf Microservices, MQTT/REST-Integration, Persistenz, Testautomatisierung, Logging und Laufzeit-Monitoring.
+Das Projekt entstand im Rahmen des Seminars „Softwarequalität in der komponentenbasierten Entwicklung“ an der Hochschule. Der Schwerpunkt liegt auf Microservices, MQTT/REST-Integration, Persistenz, Testautomatisierung, Logging und Laufzeit-Monitoring.

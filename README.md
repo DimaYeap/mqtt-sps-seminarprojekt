@@ -1,6 +1,6 @@
 # MQTT-SPS-Seminarprojekt
 
-Proof of Concept für eine komponentenbasierte IoT-Anwendung: Messwerte und Zustände einer WAGO 750 sowie einer Siemens S7-1500 werden per MQTT empfangen, in MongoDB gespeichert, über eine REST-API bereitgestellt und in einem React-Frontend visualisiert. Prometheus und Grafana übernehmen das Laufzeit-Monitoring.
+IoT-Prototyp zur Erfassung und Visualisierung von SPS-Daten. Zwei Spring-Boot-Dienste empfangen Messwerte einer WAGO 750 und einer Siemens S7-1500 per MQTT, speichern sie in MongoDB und stellen sie per REST bereit. Ein React-Dashboard zeigt aktuelle und historische Werte; Prometheus und Grafana erfassen Laufzeitmetriken.
 
 ## Funktionsumfang
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ## Konfiguration
 
-Die Zugangsdaten werden bewusst nicht versioniert. Vor dem Start in PowerShell setzen:
+Der aktuelle Stand liest die MQTT-Zugangsdaten aus Umgebungsvariablen. Vor dem Start in PowerShell setzen:
 
 ```powershell
 $env:MQTT_BROKER_URL = "tcp://broker.example.com:1883"
@@ -122,23 +122,3 @@ MQTT-Zugangsdaten gehören ausschließlich in Umgebungsvariablen oder eine lokal
 ## Hintergrund
 
 Das Projekt entstand im Rahmen des Seminars „Softwarequalität in der komponentenbasierten Entwicklung“ an der Hochschule Bochum. Der Schwerpunkt liegt auf Microservices, MQTT/REST-Integration, Persistenz, Testautomatisierung, Logging und Laufzeit-Monitoring.
-
-## Eigener Beitrag
-
-Dmitrij entwickelte den Proof of Concept als durchgaengige Integrationsloesung:
-
-- Aufbau der beiden Spring-Boot-Dienste fuer MQTT-Empfang, Persistenz, REST-Zugriff und Steuerbefehle
-- Anbindung von WAGO- und Siemens-SPS-Daten ueber den MQTT-Broker
-- MongoDB-Datenmodell und React-Oberflaeche fuer aktuelle und historische Werte
-- automatisierte Tests mit JUnit 5 und Mockito sowie Coverage-Auswertung mit JaCoCo
-- Betriebsbeobachtung mit Actuator, Prometheus, Grafana und strukturiertem Logging
-- Dokumentation, Beispielkonfiguration und reproduzierbare CI-Pruefung
-
-## Noch fehlendes Bildmaterial
-
-- Architekturübersicht zusätzlich als PNG für GitHub-Vorschauen
-- Screenshot des React-Frontends
-- Grafana-/Prometheus-Screenshot
-- optional kurze Demo als GIF oder verlinktes Video
-
-Die Architekturabbildung und eine GitHub-Actions-CI fuer beide Java-Dienste und den Frontend-Build sind bereits enthalten. Reale Oberflaechen- und Grafana-Screenshots benoetigen eine laufende SPS-/Broker-/MongoDB-Umgebung und wurden deshalb nicht simuliert.

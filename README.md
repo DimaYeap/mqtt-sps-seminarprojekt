@@ -1,6 +1,6 @@
 # MQTT-SPS-Seminarprojekt
 
-IoT-Prototyp zur Erfassung und Visualisierung von SPS-Daten. Zwei Spring-Boot-Dienste empfangen Messwerte einer WAGO 750 und einer Siemens S7-1500 per MQTT, speichern sie in MongoDB und stellen sie per REST bereit. Ein React-Dashboard zeigt aktuelle und historische Werte; Prometheus und Grafana erfassen Laufzeitmetriken.
+IoT-Prototyp zur Erfassung und Visualisierung von SPS-Daten. Ein Spring-Boot-Dienst empfängt Messwerte einer WAGO 750 und einer Siemens S7-1500 per MQTT und speichert sie in MongoDB. Ein zweiter Dienst stellt die Daten per REST bereit. Ein React-Dashboard zeigt aktuelle und historische Werte; Prometheus und Grafana erfassen Laufzeitmetriken.
 
 ## Funktionsumfang
 
@@ -52,6 +52,8 @@ flowchart LR
 - Zugang zu einem MQTT-Broker
 
 ## Konfiguration
+
+Zum Testen einen eigenen MQTT-Broker und eine freigegebene Laborumgebung verwenden.
 
 Der aktuelle Stand liest die MQTT-Zugangsdaten aus Umgebungsvariablen. Vor dem Start in PowerShell setzen:
 
@@ -121,4 +123,4 @@ MQTT-Zugangsdaten gehören ausschließlich in Umgebungsvariablen oder eine lokal
 
 ## Hintergrund
 
-Das Projekt entstand im Rahmen des Seminars „Softwarequalität in der komponentenbasierten Entwicklung“ an der Hochschule Bochum. Der Schwerpunkt liegt auf Microservices, MQTT/REST-Integration, Persistenz, Testautomatisierung, Logging und Laufzeit-Monitoring.
+Die ersten Projekt-Commits stammen vom 3. Oktober 2026. Das Projekt entstand im Rahmen des Seminars „Softwarequalität in der komponentenbasierten Entwicklung“ an der Hochschule Bochum. Der Schwerpunkt liegt auf Microservices, MQTT/REST-Integration, Persistenz, Testautomatisierung, Logging und Laufzeit-Monitoring.
